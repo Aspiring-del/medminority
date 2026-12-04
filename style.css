@@ -1742,3 +1742,159 @@ footer {
 .directory-results .doctor-card h3 {
     font-size: 1.05rem;
 }
+
+
+/* ==================================
+   BASIC MOBILE LAYOUT
+   These rules only apply to screens
+   that are 768px wide or smaller.
+================================== */
+
+@media (max-width: 768px) {
+    section {
+        padding: 55px 6%;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 10px 6%;
+    }
+
+    .logo {
+        width: 130px;
+        height: 85px;
+    }
+
+    .navbar > .btn {
+        padding: 10px 14px;
+        font-size: .85rem;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 18px;
+        padding-top: 12px;
+        border-top: 1px solid #e8edf2;
+    }
+
+    .nav-links a {
+        font-size: .9rem;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .hero-content {
+        padding: 15px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 2.1rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .page-hero {
+        height: 70vh;
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+
+    .page-hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-buttons {
+        gap: 12px;
+    }
+
+    .hero-buttons .btn,
+    .hero-buttons .btn-secondary {
+        width: 100%;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .representation,
+    .career-section,
+    .about-story,
+    .scholarship-section,
+    .mentorship-section,
+    .contact-page-section {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .search-box,
+    .filter-bar,
+    .doctor-filter-bar,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box button,
+    .filter-bar button {
+        min-height: 52px;
+    }
+
+    .doctor-grid,
+    .featured-doctors,
+    .mission-vision,
+    .resource-grid,
+    .pathway-grid,
+    .story-grid,
+    .download-grid,
+    .quick-help-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-card,
+    .resource-card,
+    .quick-help-card {
+        padding: 28px 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 45px 6%;
+    }
+
+    .footer-content img {
+        width: 200px !important;
+        height: 200px !important;
+        margin: 0 auto -30px;
+    }
+
+    .copyright {
+        padding: 18px 6%;
+        font-size: .85rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .navbar > .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-content h1,
+    .page-hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .nav-links {
+        gap: 8px 14px;
+    }
+}
