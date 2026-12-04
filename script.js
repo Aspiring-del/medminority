@@ -787,7 +787,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const providersPerPage = 12;
-    let currentPage = 1;
+    let currentDirectoryPage = 1;
     let currentResults = publicDoctors;
 
     const pagination = document.createElement("nav");
@@ -835,10 +835,10 @@ document.addEventListener("DOMContentLoaded", function () {
         pagination.appendChild(
             createPageButton(
                 '<i class="fa-solid fa-arrow-left"></i>',
-                currentPage - 1,
+                currentDirectoryPage - 1,
                 {
                     ariaLabel: "Previous page",
-                    disabled: currentPage === 1
+                    disabled: currentDirectoryPage === 1
                 }
             )
         );
@@ -850,7 +850,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     page,
                     {
                         ariaLabel: `Go to page ${page}`,
-                        active: page === currentPage
+                        active: page === currentDirectoryPage
                     }
                 )
             );
@@ -859,10 +859,10 @@ document.addEventListener("DOMContentLoaded", function () {
         pagination.appendChild(
             createPageButton(
                 '<i class="fa-solid fa-arrow-right"></i>',
-                currentPage + 1,
+                currentDirectoryPage + 1,
                 {
                     ariaLabel: "Next page",
-                    disabled: currentPage === totalPages
+                    disabled: currentDirectoryPage === totalPages
                 }
             )
         );
@@ -872,14 +872,14 @@ document.addEventListener("DOMContentLoaded", function () {
         currentResults = list;
 
         const totalPages = Math.ceil(list.length / providersPerPage);
-        currentPage = totalPages === 0
+        currentDirectoryPage = totalPages === 0
             ? 1
             : Math.min(Math.max(page, 1), totalPages);
 
         doctorGrid.replaceChildren();
 
         resultCount.textContent = totalPages > 0
-            ? `${list.length} provider(s) found — Page ${currentPage} of ${totalPages}`
+            ? `${list.length} provider(s) found — Page ${currentDirectoryPage} of ${totalPages}`
             : "0 providers found";
 
         noResults.style.display =
@@ -890,7 +890,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const firstProvider = (currentPage - 1) * providersPerPage;
+        const firstProvider = (currentDirectoryPage - 1) * providersPerPage;
         const providersOnPage = list.slice(
             firstProvider,
             firstProvider + providersPerPage
