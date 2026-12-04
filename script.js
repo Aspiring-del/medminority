@@ -786,15 +786,117 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    function displayDoctors(list) {
+    const providersPerPage = 12;
+    let currentPage = 1;
+    let currentResults = publicDoctors;
+
+    const pagination = document.createElement("nav");
+    pagination.id = "directoryPagination";
+    pagination.className = "directory-pagination";
+    pagination.setAttribute("aria-label", "Provider directory pages");
+    noResults.insertAdjacentElement("afterend", pagination);
+
+    function createPageButton(label, page, options = {}) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pagination-button";
+        button.innerHTML = label;
+        button.setAttribute("aria-label", options.ariaLabel || `Go to page ${page}`);
+
+        if (options.active) {
+            button.classList.add("active-page");
+            button.setAttribute("aria-current", "page");
+        }
+
+        if (options.disabled) {
+            button.disabled = true;
+        }
+
+        button.addEventListener("click", function () {
+            displayDoctors(currentResults, page);
+
+            document.querySelector(".directory-results")
+                .scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        return button;
+    }
+
+    function displayPagination(totalPages) {
+        pagination.replaceChildren();
+
+        if (totalPages <= 1) {
+            pagination.style.display = "none";
+            return;
+        }
+
+        pagination.style.display = "flex";
+
+        pagination.appendChild(
+            createPageButton(
+                '<i class="fa-solid fa-arrow-left"></i>',
+                currentPage - 1,
+                {
+                    ariaLabel: "Previous page",
+                    disabled: currentPage === 1
+                }
+            )
+        );
+
+        for (let page = 1; page <= totalPages; page++) {
+            pagination.appendChild(
+                createPageButton(
+                    page,
+                    page,
+                    {
+                        ariaLabel: `Go to page ${page}`,
+                        active: page === currentPage
+                    }
+                )
+            );
+        }
+
+        pagination.appendChild(
+            createPageButton(
+                '<i class="fa-solid fa-arrow-right"></i>',
+                currentPage + 1,
+                {
+                    ariaLabel: "Next page",
+                    disabled: currentPage === totalPages
+                }
+            )
+        );
+    }
+
+    function displayDoctors(list, page = 1) {
+        currentResults = list;
+
+        const totalPages = Math.ceil(list.length / providersPerPage);
+        currentPage = totalPages === 0
+            ? 1
+            : Math.min(Math.max(page, 1), totalPages);
+
         doctorGrid.replaceChildren();
 
-        resultCount.textContent = `${list.length} provider(s) found`;
+        resultCount.textContent = totalPages > 0
+            ? `${list.length} provider(s) found — Page ${currentPage} of ${totalPages}`
+            : "0 providers found";
 
         noResults.style.display =
             list.length === 0 ? "block" : "none";
 
-        list.forEach(doctor => {
+        if (list.length === 0) {
+            displayPagination(0);
+            return;
+        }
+
+        const firstProvider = (currentPage - 1) * providersPerPage;
+        const providersOnPage = list.slice(
+            firstProvider,
+            firstProvider + providersPerPage
+        );
+
+        providersOnPage.forEach(doctor => {
             const card = document.createElement("a");
             card.className = "doctor-card";
             card.href = doctor.profile;
@@ -830,6 +932,8 @@ document.addEventListener("DOMContentLoaded", function () {
             card.append(photoPlaceholder, cardContent);
             doctorGrid.appendChild(card);
         });
+
+        displayPagination(totalPages);
     }
 
     function searchDoctors() {
@@ -861,7 +965,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 matchesEthnicity;
         });
 
-        displayDoctors(results);
+        displayDoctors(results, 1);
     }
 
     searchForm.addEventListener("submit", function (event) {
@@ -880,7 +984,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("resetSearch")
         .addEventListener("click", function () {
             searchForm.reset();
-            displayDoctors(publicDoctors);
+            displayDoctors(publicDoctors, 1);
         });
 
     const params = new URLSearchParams(window.location.search);
