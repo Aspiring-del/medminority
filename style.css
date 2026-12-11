@@ -2012,3 +2012,43 @@ footer {
         padding: 24px 6%;
     }
 }
+
+/* Compact directory footer */
+.directory-footer .footer-content {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 6% 20px;
+    text-align: left;
+}
+
+.directory-footer .footer-content > div {
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.directory-footer .footer-content h4 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.directory-footer .footer-content ul {
+    text-align: left;
+}
+
+.directory-footer .footer-instagram {
+    margin-top: 0;
+}
+
+.directory-footer .directory-disclaimer {
+    padding: 12px 6% 20px;
+}
+
+@media (max-width: 600px) {
+    .directory-footer .footer-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
