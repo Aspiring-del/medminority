@@ -2052,3 +2052,15 @@ footer {
         gap: 20px;
     }
 }
+
+/* Balance the three directory footer columns on wider screens. */
+@media (min-width: 601px) {
+    .directory-footer .footer-content > div {
+        align-items: center;
+        text-align: center;
+    }
+
+    .directory-footer .footer-content ul {
+        text-align: center;
+    }
+}
